@@ -1,0 +1,882 @@
+/* =========================
+   GENERAL DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 20px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+/* =========================
+   LOGIN / REGISTER / FORGOT
+========================= */
+
+#loginPage,
+#registerPage,
+#forgotPasswordPage {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+
+#loginPage {
+    display: flex;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-box h1 {
+    text-align: center;
+    font-size: 27px;
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    margin: 15px 0;
+    color: #555;
+}
+
+.login-box input {
+    margin-top: 10px;
+}
+
+.login-box > button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.password-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.password-container input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-container button {
+    margin-top: -2px;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+}
+
+.forgot-link {
+    text-align: right !important;
+}
+
+.forgot-link button {
+    background: transparent;
+    color: #2563eb;
+    padding: 5px;
+}
+
+.forgot-link button:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+.register-btn {
+    background: #e8efff;
+    color: #1d4ed8;
+}
+
+.register-btn:hover {
+    background: #dbeafe;
+}
+
+.error {
+    color: #dc2626 !important;
+    font-size: 14px;
+}
+
+/* =========================
+   MAIN SHOPPING SYSTEM
+========================= */
+
+#mainSystem {
+    display: none;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    background: #1e40af;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    font-size: 27px;
+}
+
+header button {
+    background: #ef4444;
+}
+
+header button:hover {
+    background: #dc2626;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    background: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+nav button {
+    background: transparent;
+    color: #1e40af;
+    padding: 12px 22px;
+}
+
+nav button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h2 {
+    font-size: 28px;
+    color: #1e40af;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-bottom: 4px solid #2563eb;
+}
+
+.stat-card h3 {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.product h3 {
+    margin: 12px 0 5px;
+    color: #222;
+}
+
+.price {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button {
+    width: 100%;
+}
+
+/* =========================
+   SHOPPING CART
+========================= */
+
+.cart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#cartItems {
+    padding: 15px 0;
+}
+
+#cartItems button {
+    margin: 5px;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e40af;
+    margin: 20px 0;
+}
+
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+/* =========================
+   CUSTOMER COMMENTS
+========================= */
+
+.comment-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.comment-box textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.feedback-title {
+    margin: 25px 0 15px;
+    color: #1e40af;
+}
+
+#commentList {
+    margin-top: 15px;
+}
+
+#commentList > div {
+    background: #f1f5f9;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 7px;
+    }
+
+    nav button {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 160px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .login-box {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav button {
+        flex: 1 1 40%;
+    }
+
+    .login-box h1 {
+        font-size: 23px;
+    }
+}
+/* PAYMENT DESIGN */
+
+.payment-box {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.payment-box h3 {
+    color: #1e40af;
+    margin-bottom: 15px;
+}
+
+.payment-box select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+#paymentDetails {
+    color: #333;
+    margin-top: 10px;
+    padding: 10px;
+}
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.confirm-box {
+    background: white;
+    width: 85%;
+    max-width: 380px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.confirm-box h2 {
+    color: #183B73;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.confirm-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#okayBtn {
+    background: #1673D1;
+    color: white;
+}
+
+#cancelBtn {
+    background: #e5e7eb;
+    color: #333;
+}
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-image-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid white;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: #ddd;
+}
+
+.profile-image-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.logout-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    position: relative;
+}
+
+.main-header h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.profile-image-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.profile-image-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logout-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   CIRCULAR PROFILE CONTAINER
+===================================== */
+
+#profile .profile-avatar {
+    width: 160px;
+    height: 160px;
+    margin: 20px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #203fae;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+#profile .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 480px) {
+    #profile .profile-avatar {
+        width: 130px;
+        height: 130px;
+    }
+}
+/* =====================================
+   PROFILE SECTION DESIGN
+===================================== */
+
+#profile {
+    background: #f5f7ff;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* PROFILE TITLE */
+
+#profile > h2 {
+    background: #173ba9;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* PROFILE BOX */
+
+#profile .profile-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CIRCULAR PROFILE IMAGE */
+
+#profile .profile-avatar {
+    width: 190px;
+    height: 190px;
+    border: 4px solid #173fce;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 10px;
+}
+
+#profile .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* FILE UPLOAD */
+
+#profile #uploadProfile {
+    margin-bottom: 15px;
+    max-width: 100%;
+}
+
+/* PROFILE LABELS AND INPUTS */
+
+#profile .profile-box label {
+    width: 100%;
+    max-width: 650px;
+    color: #173ba9;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#profile .profile-box input:not([type="file"]) {
+    width: 100%;
+    max-width: 650px;
+    padding: 11px 15px;
+    border: 1px solid #cbd0df;
+    border-radius: 13px;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 5px;
+}
+
+/* PROFILE BUTTONS */
+
+#profile .profile-box button {
+    display: inline-block;
+    width: auto;
+    min-width: 210px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+/* SAVE PROFILE */
+
+#profile .profile-box button:first-of-type {
+    background: #173fdb;
+    color: white;
+}
+
+#profile .profile-box button:first-of-type:hover {
+    background: #102fae;
+}
+
+/* BACK TO DASHBOARD */
+
+#profile .profile-box button:last-of-type {
+    background: #bdbdc2;
+    color: #222;
+}
+
+#profile .profile-box button:last-of-type:hover {
+    background: #a5a5aa;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    #profile {
+        padding: 10px;
+    }
+
+    #profile > h2 {
+        font-size: 23px;
+    }
+
+    #profile .profile-avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    #profile .profile-box {
+        padding: 12px;
+    }
+
+    #profile .profile-box button {
+        width: 100%;
+        max-width: 250px;
+    }
+
+}
+/* =====================================
+   MODERN NAVIGATION BUTTONS
+===================================== */
+
+#mainSystem .main-navigation {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px 15px;
+
+    background: #f0f3ff;
+    box-sizing: border-box;
+    border-radius: 0 0 15px 15px;
+}
+
+/* NAVIGATION BUTTONS */
+
+#mainSystem .main-navigation button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 10px;
+
+    background: white;
+    color: #173da8;
+
+    border: 1px solid #d5dcf0;
+    border-radius: 18px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    white-space: nowrap;
+}
+
+/* ICONS */
+
+#mainSystem .main-navigation button span {
+    font-size: 20px;
+}
+
+/* HOVER EFFECT */
+
+#mainSystem .main-navigation button:hover {
+    background: #203fae;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 10px rgba(32, 63, 174, 0.2);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 480px) {
+
+    #mainSystem .main-navigation {
+        gap: 5px;
+        padding: 8px 5px;
+    }
+
+    #mainSystem .main-navigation button {
+        gap: 4px;
+        padding: 11px 4px;
+
+        font-size: 10px;
+        border-radius: 15px;
+    }
+
+    #mainSystem .main-navigation button span {
+        font-size: 16px;
+    }
+
+}
+

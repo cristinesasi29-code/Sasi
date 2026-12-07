@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- HEADER RESPONSIVE FIX -->
+    <style>
+
+        #mainSystem .main-header {
+            display: grid !important;
+            grid-template-columns: 48px minmax(0, 1fr) auto !important;
+            align-items: center !important;
+            justify-content: initial !important;
+            gap: 8px !important;
+            width: 100% !important;
+            min-height: 85px;
+            padding: 12px 15px !important;
+            box-sizing: border-box !important;
+            position: relative !important;
+            background: #203fae;
+        }
+
+        /* PROFILE LEFT */
+
+        #mainSystem .main-header .profile-image-btn {
+            display: block !important;
+            width: 48px !important;
+            height: 48px !important;
+            min-width: 48px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            overflow: hidden !important;
+            border: 3px solid white !important;
+            background: white;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        #mainSystem .main-header .profile-image-btn img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        
+/* TITLE CENTER */
+
+#mainSystem .main-header h2 {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    min-width: 0 !important;
+    text-align: center !important;
+    color: white !important;
+
+    /* Bigger but responsive title */
+    font-size: clamp(16px, 2.5vw, 27px) !important;
+
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+/* MOBILE HEADER */
+
+@media screen and (max-width: 480px) {
+
+    #mainSystem .main-header {
+        grid-template-columns: 40px minmax(0, 1fr) auto !important;
+        gap: 5px !important;
+        padding: 12px 8px !important;
+        min-height: 75px;
+    }
+
+    #mainSystem .main-header .profile-image-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+    }
+
+    #mainSystem .main-header h2 {
+        font-size: clamp(13px, 3.8vw, 19px) !important;
+    }
+
+    #mainSystem .main-header .logout-btn {
+        padding: 9px 7px !important;
+        font-size: 11px !important;
+    }
+
+}
+
+        /* LOGOUT RIGHT */
+
+        #mainSystem .main-header .logout-btn {
+            display: block !important;
+            width: auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 10px 12px !important;
+            font-size: 13px !important;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        /* MOBILE HEADER */
+
+        @media screen and (max-width: 480px) {
+
+            #mainSystem .main-header {
+                grid-template-columns: 40px minmax(0, 1fr) auto !important;
+                gap: 5px !important;
+                padding: 12px 8px !important;
+                min-height: 75px;
+            }
+
+            #mainSystem .main-header .profile-image-btn {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px !important;
+            }
+
+            #mainSystem .main-header h2 {
+                font-size: clamp(11px, 3.2vw, 15px) !important;
+            }
+
+            #mainSystem .main-header .logout-btn {
+                padding: 9px 7px !important;
+                font-size: 11px !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOGIN PAGE
+========================= -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <h1>SHOPPING SYSTEM</h1>
+
+        <p>Welcome! Please Login</p>
+
+        <input type="text"
+            id="username"
+            placeholder="Enter Username"
+            autocomplete="username">
+
+        <div class="password-container">
+
+            <input type="password"
+                id="password"
+                placeholder="Enter Password"
+                autocomplete="current-password">
+
+            <button type="button"
+                onclick="togglePassword('password', this)">
+                SHOW
+            </button>
+
+        </div>
+
+        <p class="forgot-link">
+
+            <button type="button"
+                onclick="showForgotPassword()">
+                Forgot Password?
+            </button>
+
+        </p>
+
+        <button type="button" onclick="login()">
+            LOGIN
+        </button>
+
+        <p id="loginMessage" class="error"></p>
+
+        <p>Don't have an account?</p>
+
+        <button type="button"
+            onclick="showRegister()"
+            class="register-btn">
+            CREATE ACCOUNT
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     REGISTER PAGE
+========================= -->
+
+<div id="registerPage">
+
+    <div class="login-box">
+
+        <h1>CREATE ACCOUNT</h1>
+
+        <p>Register your new account</p>
+
+        <input type="text"
+            id="newUsername"
+            placeholder="Create Username"
+            autocomplete="username">
+
+        <div class="password-container">
+
+            <input type="password"
+                id="newPassword"
+                placeholder="Create Password"
+                autocomplete="new-password">
+
+            <button type="button"
+                onclick="togglePassword('newPassword', this)">
+                SHOW
+            </button>
+
+        </div>
+
+        <div class="password-container">
+
+            <input type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                autocomplete="new-password">
+
+            <button type="button"
+                onclick="togglePassword('confirmPassword', this)">
+                SHOW
+            </button>
+
+        </div>
+
+        <button type="button" onclick="register()">
+            REGISTER
+        </button>
+
+        <p id="registerMessage" class="error"></p>
+
+        <p>Already have an account?</p>
+
+        <button type="button"
+            onclick="showLogin()"
+            class="register-btn">
+            BACK TO LOGIN
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FORGOT PASSWORD PAGE
+========================= -->
+
+<div id="forgotPasswordPage">
+
+    <div class="login-box">
+
+        <h1>FORGOT PASSWORD</h1>
+
+        <p>Reset your account password</p>
+
+        <input type="text"
+            id="forgotUsername"
+            placeholder="Enter Registered Username"
+            autocomplete="username">
+
+        <div class="password-container">
+
+            <input type="password"
+                id="newResetPassword"
+                placeholder="Enter New Password"
+                autocomplete="new-password">
+
+            <button type="button"
+                onclick="togglePassword('newResetPassword', this)">
+                SHOW
+            </button>
+
+        </div>
+
+        <div class="password-container">
+
+            <input type="password"
+                id="confirmResetPassword"
+                placeholder="Confirm New Password"
+                autocomplete="new-password">
+
+            <button type="button"
+                onclick="togglePassword('confirmResetPassword', this)">
+                SHOW
+            </button>
+
+        </div>
+
+        <button type="button" onclick="resetPassword()">
+            RESET PASSWORD
+        </button>
+
+        <p id="forgotMessage" class="error"></p>
+
+        <button type="button"
+            onclick="showLogin()"
+            class="register-btn">
+            BACK TO LOGIN
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN SHOPPING SYSTEM
+========================= -->
+
+<div id="mainSystem">
+
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <!-- PROFILE LEFT -->
+
+        <button type="button"
+            class="profile-image-btn"
+            onclick="showProfile()">
+
+            <img id="headerProfileImage"
+                src="default-avatar.png"
+                alt="Profile">
+
+        </button>
+
+
+        <!-- TITLE CENTER -->
+
+        <h2>🛍️ My Shopping Store</h2>
+
+
+        <!-- LOGOUT RIGHT -->
+
+        <button type="button"
+            onclick="logout()"
+            class="logout-btn">
+
+            Logout
+
+        </button>
+
+    </header>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <!-- NAVIGATION -->
+
+<nav class="main-navigation">
+
+    <button type="button" onclick="showSection('dashboard')">
+        <span>🏠</span> Dashboard
+    </button>
+
+    <button type="button" onclick="showSection('products')">
+        <span>📦</span> Products
+    </button>
+
+    <button type="button" onclick="showSection('cart')">
+        <span>🛒</span> Shopping Cart
+    </button>
+
+    <button type="button" onclick="showSection('comments')">
+        <span>💬</span> Comments
+    </button>
+
+</nav>
+
+
+    <!-- =========================
+         DASHBOARD
+    ========================= -->
+
+    <section id="dashboard" class="section active">
+
+        <h2>Dashboard</h2>
+
+        <p>Welcome to your Online Shopping System!</p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Total Products</h3>
+
+                <p id="productCount">6</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Cart Items</h3>
+
+                <p id="cartCount">0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>Total Sales</h3>
+
+                <p id="sales">₱0</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- =========================
+     PROFILE SECTION
+========================= -->
+
+<section id="profile" class="section">
+
+    <h2>👤 My Profile</h2>
+
+    <div class="profile-box">
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="profile-avatar">
+
+            <img id="profileImage"
+                 src="default-avatar.png"
+                 alt="Profile Picture">
+
+        </div>
+
+        <input type="file"
+               id="uploadProfile"
+               accept="image/*">
+
+        <!-- FULL NAME -->
+
+        <label for="profileName">👤 Full Name</label>
+
+        <input type="text"
+               id="profileName"
+               placeholder="Enter Full Name">
+
+
+        <!-- USERNAME -->
+
+        <label for="profileUsername">👥 Username</label>
+
+        <input type="text"
+               id="profileUsername"
+               placeholder="Enter Username">
+
+
+        <!-- ADDRESS -->
+
+        <label for="profileAddress">🏠 Address</label>
+
+        <input type="text"
+               id="profileAddress"
+               placeholder="Enter Complete Address">
+
+
+        <!-- CONTACT -->
+
+        <label for="profilePhone">📞 Contact Number</label>
+
+        <input type="tel"
+               id="profilePhone"
+               placeholder="Enter Contact Number">
+
+
+        <!-- EMAIL -->
+
+        <label for="profileEmail">✉️ Email Address</label>
+
+        <input type="email"
+               id="profileEmail"
+               placeholder="Enter Email Address">
+
+
+        <!-- BUTTONS -->
+
+        <div class="profile-buttons">
+
+            <button type="button"
+                    onclick="saveProfile()">
+                💾 SAVE PROFILE
+            </button>
+
+            <button type="button"
+                    onclick="showSection('dashboard')">
+                ↩ BACK TO DASHBOARD
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- =========================
+         PRODUCTS
+    ========================= -->
+
+    <section id="products" class="section">
+
+        <h2>Our Products</h2>
+
+        <div class="products">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                    alt="Running Shoes">
+
+                <h3>Running Shoes</h3>
+
+                <p class="price">₱1,500</p>
+
+                <button type="button"
+                    onclick="addCart('Running Shoes', 1500)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+                    alt="School Bag">
+
+                <h3>School Bag</h3>
+
+                <p class="price">₱850</p>
+
+                <button type="button"
+                    onclick="addCart('School Bag', 850)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                    alt="Wrist Watch">
+
+                <h3>Wrist Watch</h3>
+
+                <p class="price">₱1,200</p>
+
+                <button type="button"
+                    onclick="addCart('Wrist Watch', 1200)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                    alt="Headphones">
+
+                <h3>Headphones</h3>
+
+                <p class="price">₱650</p>
+
+                <button type="button"
+                    onclick="addCart('Headphones', 650)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+                    alt="T-Shirt">
+
+                <h3>T-Shirt</h3>
+
+                <p class="price">₱350</p>
+
+                <button type="button"
+                    onclick="addCart('T-Shirt', 350)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div class="product">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80"
+                    alt="Baseball Cap">
+
+                <h3>Baseball Cap</h3>
+
+                <p class="price">₱250</p>
+
+                <button type="button"
+                    onclick="addCart('Baseball Cap', 250)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SHOPPING CART
+    ========================= -->
+
+    <section id="cart" class="section">
+
+        <h2>Shopping Cart</h2>
+
+        <div class="cart-box">
+
+            <div id="cartItems">
+                Your cart is empty.
+            </div>
+
+            <p class="total">
+
+                Total:
+
+                <span id="cartTotal">₱0</span>
+
+            </p>
+
+            <button type="button" onclick="checkout()">
+                CHECKOUT
+            </button>
+
+            <button type="button"
+                onclick="clearCart()"
+                class="delete-btn">
+                Clear Cart
+            </button>
+
+        </div>
+
+
+        <!-- PAYMENT METHOD -->
+
+        <div class="payment-box">
+
+            <h3>Payment Method</h3>
+
+            <select id="paymentMethod">
+
+                <option value="">
+                    Select Payment Method
+                </option>
+
+                <option value="GCash">
+                    GCash
+                </option>
+
+                <option value="Maya">
+                    Maya
+                </option>
+
+                <option value="Cash on Delivery">
+                    Cash on Delivery
+                </option>
+
+                <option value="Credit/Debit Card">
+                    Credit/Debit Card
+                </option>
+
+            </select>
+
+            <div id="paymentDetails"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CUSTOMER COMMENTS
+    ========================= -->
+
+    <section id="comments" class="section">
+
+        <h2>Customer Comments</h2>
+
+        <div class="comment-box">
+
+            <input type="text"
+                id="customerName"
+                placeholder="Enter your name">
+
+            <textarea id="customerComment"
+                placeholder="Write your comment here..."></textarea>
+
+            <button type="button" onclick="addComment()">
+                SUBMIT COMMENT
+            </button>
+
+            <h3 class="feedback-title">
+                Customer Feedback
+            </h3>
+
+            <div id="commentList"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>© 2026 My Online Shopping System</p>
+
+        <p>Created using HTML, CSS and JavaScript</p>
+
+    </footer>
+
+</div>
+
+
+<!-- =========================
+     SHOW / HIDE PASSWORD
+========================= -->
+
+<script>
+
+function togglePassword(id, button) {
+
+    const passwordInput = document.getElementById(id);
+
+    if (!passwordInput) {
+        return;
+    }
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        button.textContent = "HIDE";
+
+    } else {
+
+        passwordInput.type = "password";
+
+        button.textContent = "SHOW";
+
+    }
+
+}
+
+</script>
+
+
+<!-- =========================
+     JAVASCRIPT FILES
+========================= -->
+
+<script src="auth.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+        
